@@ -1,0 +1,429 @@
+{
+  "name": "AMS Grand Challenges",
+  "author": "Taekwang Jang · ETH Zürich",
+  "license": "MIT",
+  "repo": "https://github.com/ETH-EECIS/ams-grand-challenges",
+  "revision": "32036b6368e019b54fbcdd8323947ae93138ad14",
+  "processes": [
+    {
+      "pdk": "sky130",
+      "process": "SKY130",
+      "supply": "1.8 V",
+      "image": "ghcr.io/arcadia-1/circuit-bench-sky130-ngspice@sha256:ab4433f6ff4c26dd1730eddb663e5efe8fbb2a7832a637164d079655fa91fddc"
+    },
+    {
+      "pdk": "ihp_sg13g2",
+      "process": "IHP SG13G2",
+      "supply": "1.2 V",
+      "image": "ghcr.io/arcadia-1/circuit-bench-ihp-sg13g2-ngspice@sha256:9bce514e0772a72ac5db6c59b6de7de5fad40623bcc1b3571f35838018377463"
+    },
+    {
+      "pdk": "gf180",
+      "process": "GF180MCU",
+      "supply": "3.3 V",
+      "image": "ghcr.io/arcadia-1/circuit-bench-gf180-ngspice@sha256:97eaed51395fdbcf7db592fa6ca65dbbc8b04217fb75806c80f5eff4aee3c242"
+    }
+  ],
+  "questions": [
+    {
+      "question": "Q1",
+      "formula": "fᵤ / P",
+      "unit": "Hz/W",
+      "better": "max",
+      "metric": "fu_per_P_Hz_per_W",
+      "dut": "amp_cr.sp",
+      "slug": "ams-q1-amplifier-fu-per-power",
+      "title": {
+        "zh": "宽带连续时间放大器",
+        "en": "Wideband CT amplifier"
+      },
+      "goal": {
+        "zh": "提高单位功耗下的单位增益频率。总功耗需计入偏置和输入驱动。",
+        "en": "Maximise unity-gain frequency per watt, including bias and input power."
+      },
+      "cases": {
+        "sky130": {
+          "constraint": {
+            "zh": "2 pF 负载下，15 个 PVT 点均需满足增益 ≥ 40 dB、相位裕度 ≥ 60°、单位增益频率 ≥ 5 MHz、闭环峰化 ≤ 3 dB。典型条件下 CMRR ≥ 30 dB，输入电流绝对值 ≤ 1 µA。",
+            "en": "At 2 pF across 15 PVT points, gain ≥ 40 dB, phase margin ≥ 60°, unity-gain frequency ≥ 5 MHz and closed-loop peaking ≤ 3 dB. At nominal conditions, CMRR ≥ 30 dB and |Iᵢₙ| ≤ 1 µA."
+          },
+          "baseline": 1483329824693.481
+        },
+        "ihp_sg13g2": {
+          "constraint": {
+            "zh": "2 pF 负载下，15 个 PVT 点均需满足增益 ≥ 40 dB、相位裕度 ≥ 60°、单位增益频率 ≥ 5 MHz、闭环峰化 ≤ 3 dB。典型条件下 CMRR ≥ 30 dB，输入电流绝对值 ≤ 1 µA。",
+            "en": "At 2 pF across 15 PVT points, gain ≥ 40 dB, phase margin ≥ 60°, unity-gain frequency ≥ 5 MHz and closed-loop peaking ≤ 3 dB. At nominal conditions, CMRR ≥ 30 dB and |Iᵢₙ| ≤ 1 µA."
+          },
+          "baseline": 483177384245.93994
+        },
+        "gf180": {
+          "constraint": {
+            "zh": "2 pF 负载下，15 个 PVT 点均需满足增益 ≥ 40 dB、相位裕度 ≥ 60°、单位增益频率 ≥ 5 MHz、闭环峰化 ≤ 3 dB。典型条件下 CMRR ≥ 30 dB，输入电流绝对值 ≤ 1 µA。",
+            "en": "At 2 pF across 15 PVT points, gain ≥ 40 dB, phase margin ≥ 60°, unity-gain frequency ≥ 5 MHz and closed-loop peaking ≤ 3 dB. At nominal conditions, CMRR ≥ 30 dB and |Iᵢₙ| ≤ 1 µA."
+          },
+          "baseline": 290218275467.84155
+        }
+      }
+    },
+    {
+      "question": "Q1c",
+      "formula": "Tₛₑₜₜₗₑ × E",
+      "unit": "s·J",
+      "better": "min",
+      "metric": "TsE_sJ",
+      "dut": "amp_clk_cr.sp",
+      "slug": "ams-q1c-clocked-amplifier-settling-energy",
+      "title": {
+        "zh": "快速建立动态放大器",
+        "en": "Fast-settling clocked amplifier"
+      },
+      "goal": {
+        "zh": "减小二倍增益开关电容级的最差建立时间与单周期最大能耗的乘积。",
+        "en": "Minimise worst settling time × worst cycle energy in a 2× switched-capacitor stage."
+      },
+      "cases": {
+        "sky130": {
+          "constraint": {
+            "zh": "100 MHz、200 fF。15 个 PVT 点下两种阶跃幅度均须进入目标值的 ±2%，输出共模误差 ≤ 150 mV。输入等效噪声 ≤ 1 mV RMS。",
+            "en": "At 100 MHz and 200 fF, settle within ±2% for both step amplitudes across 15 PVT points. Output common-mode error ≤ 150 mV. Input-referred noise ≤ 1 mV RMS."
+          },
+          "baseline": 3.3459108213189205e-20
+        },
+        "ihp_sg13g2": {
+          "constraint": {
+            "zh": "100 MHz、200 fF。15 个 PVT 点下两种阶跃幅度均须进入目标值的 ±2%，输出共模误差 ≤ 120 mV。输入等效噪声 ≤ 1 mV RMS。",
+            "en": "At 100 MHz and 200 fF, settle within ±2% for both step amplitudes across 15 PVT points. Output common-mode error ≤ 120 mV. Input-referred noise ≤ 1 mV RMS."
+          },
+          "baseline": 2.2024339570082556e-20
+        },
+        "gf180": {
+          "constraint": {
+            "zh": "100 MHz、200 fF。15 个 PVT 点下两种阶跃幅度均须进入目标值的 ±2%，输出共模误差 ≤ 250 mV。输入等效噪声 ≤ 1 mV RMS。",
+            "en": "At 100 MHz and 200 fF, settle within ±2% for both step amplitudes across 15 PVT points. Output common-mode error ≤ 250 mV. Input-referred noise ≤ 1 mV RMS."
+          },
+          "baseline": 1.9451643770537512e-19
+        }
+      }
+    },
+    {
+      "question": "Q2",
+      "formula": "S̄ᵢₙ × P",
+      "unit": "V²·W/Hz",
+      "better": "min",
+      "metric": "S_in_P_V2W_per_Hz",
+      "dut": "amp_cr.sp",
+      "slug": "ams-q2-amplifier-noise-power",
+      "title": {
+        "zh": "低噪声连续时间放大器",
+        "en": "Low-noise CT amplifier"
+      },
+      "goal": {
+        "zh": "降低 1 MHz 至 π fᵤ / 2 频带内的平均输入等效噪声功率谱密度与总功耗的乘积。",
+        "en": "Minimise band-averaged input noise PSD from 1 MHz to π fᵤ / 2 multiplied by total power."
+      },
+      "cases": {
+        "sky130": {
+          "constraint": {
+            "zh": "2 pF 负载下，15 个 PVT 点均需满足增益 ≥ 40 dB、相位裕度 ≥ 60°、单位增益频率 ≥ 5 MHz、闭环峰化 ≤ 3 dB。典型条件下 CMRR ≥ 30 dB，输入电流绝对值 ≤ 1 µA。",
+            "en": "At 2 pF across 15 PVT points, gain ≥ 40 dB, phase margin ≥ 60°, unity-gain frequency ≥ 5 MHz and closed-loop peaking ≤ 3 dB. At nominal conditions, CMRR ≥ 30 dB and |Iᵢₙ| ≤ 1 µA."
+          },
+          "baseline": 2.6796865251091827e-21
+        },
+        "ihp_sg13g2": {
+          "constraint": {
+            "zh": "2 pF 负载下，15 个 PVT 点均需满足增益 ≥ 40 dB、相位裕度 ≥ 60°、单位增益频率 ≥ 5 MHz、闭环峰化 ≤ 3 dB。典型条件下 CMRR ≥ 30 dB，输入电流绝对值 ≤ 1 µA。",
+            "en": "At 2 pF across 15 PVT points, gain ≥ 40 dB, phase margin ≥ 60°, unity-gain frequency ≥ 5 MHz and closed-loop peaking ≤ 3 dB. At nominal conditions, CMRR ≥ 30 dB and |Iᵢₙ| ≤ 1 µA."
+          },
+          "baseline": 1.0731268708251522e-20
+        },
+        "gf180": {
+          "constraint": {
+            "zh": "2 pF 负载下，15 个 PVT 点均需满足增益 ≥ 40 dB、相位裕度 ≥ 60°、单位增益频率 ≥ 5 MHz、闭环峰化 ≤ 3 dB。典型条件下 CMRR ≥ 30 dB，输入电流绝对值 ≤ 1 µA。",
+            "en": "At 2 pF across 15 PVT points, gain ≥ 40 dB, phase margin ≥ 60°, unity-gain frequency ≥ 5 MHz and closed-loop peaking ≤ 3 dB. At nominal conditions, CMRR ≥ 30 dB and |Iᵢₙ| ≤ 1 µA."
+          },
+          "baseline": 7.507352598952957e-21
+        }
+      }
+    },
+    {
+      "question": "Q2c",
+      "formula": "vₙ² × E",
+      "unit": "V²·J",
+      "better": "min",
+      "metric": "v2E_V2J",
+      "dut": "amp_clk_cr.sp",
+      "slug": "ams-q2c-clocked-amplifier-noise-energy",
+      "title": {
+        "zh": "低噪声动态放大器",
+        "en": "Low-noise clocked amplifier"
+      },
+      "goal": {
+        "zh": "按周期时变模型计算输入等效采样噪声，降低其均方值与单周期最大能耗的乘积。",
+        "en": "Minimise the product of LPTV input-referred sampled noise variance and worst cycle energy."
+      },
+      "cases": {
+        "sky130": {
+          "constraint": {
+            "zh": "100 MHz、200 fF。15 个 PVT 点下两种阶跃幅度均须进入目标值的 ±2%，输出共模误差 ≤ 150 mV。建立时间 ≤ 4.5 ns。",
+            "en": "At 100 MHz and 200 fF, settle within ±2% for both step amplitudes across 15 PVT points. Output common-mode error ≤ 150 mV. Settling time ≤ 4.5 ns."
+          },
+          "baseline": 2.8169892971423454e-18
+        },
+        "ihp_sg13g2": {
+          "constraint": {
+            "zh": "100 MHz、200 fF。15 个 PVT 点下两种阶跃幅度均须进入目标值的 ±2%，输出共模误差 ≤ 120 mV。建立时间 ≤ 4.5 ns。",
+            "en": "At 100 MHz and 200 fF, settle within ±2% for both step amplitudes across 15 PVT points. Output common-mode error ≤ 120 mV. Settling time ≤ 4.5 ns."
+          },
+          "baseline": 1.1712169841924602e-18
+        },
+        "gf180": {
+          "constraint": {
+            "zh": "100 MHz、200 fF。15 个 PVT 点下两种阶跃幅度均须进入目标值的 ±2%，输出共模误差 ≤ 250 mV。建立时间 ≤ 4.5 ns。",
+            "en": "At 100 MHz and 200 fF, settle within ±2% for both step amplitudes across 15 PVT points. Output common-mode error ≤ 250 mV. Settling time ≤ 4.5 ns."
+          },
+          "baseline": 7.615501155693824e-18
+        }
+      }
+    },
+    {
+      "question": "Q3",
+      "formula": "t_delay × E",
+      "unit": "s·J",
+      "better": "min",
+      "metric": "TdE_sJ",
+      "dut": "comp_sa.sp",
+      "slug": "ams-q3-comparator-delay-energy",
+      "title": {
+        "zh": "高速比较器",
+        "en": "High-speed comparator"
+      },
+      "goal": {
+        "zh": "减小 1 mV 输入下的判决延时与单次判决最大能耗的乘积。",
+        "en": "Minimise decision delay at 1 mV input × worst energy per decision."
+      },
+      "cases": {
+        "sky130": {
+          "constraint": {
+            "zh": "15 个 PVT 点均须正确判决 ±1 mV，复位残差 ≤ 50 mV。失调 |μ| + 3σ ≤ 40 mV，回踢 ≤ 100 mV。输入等效噪声 ≤ 1 mV RMS。",
+            "en": "Resolve ±1 mV at all 15 PVT points with reset error ≤ 50 mV. Offset |μ| + 3σ ≤ 40 mV and kickback ≤ 100 mV. Input-referred noise ≤ 1 mV RMS."
+          },
+          "baseline": 2.0756232741434368e-23
+        },
+        "ihp_sg13g2": {
+          "constraint": {
+            "zh": "15 个 PVT 点均须正确判决 ±1 mV，复位残差 ≤ 50 mV。失调 |μ| + 3σ ≤ 40 mV，回踢 ≤ 100 mV。输入等效噪声 ≤ 1 mV RMS。",
+            "en": "Resolve ±1 mV at all 15 PVT points with reset error ≤ 50 mV. Offset |μ| + 3σ ≤ 40 mV and kickback ≤ 100 mV. Input-referred noise ≤ 1 mV RMS."
+          },
+          "baseline": 1.9674715849644934e-23
+        },
+        "gf180": {
+          "constraint": {
+            "zh": "15 个 PVT 点均须正确判决 ±1 mV，复位残差 ≤ 50 mV。失调 |μ| + 3σ ≤ 50 mV，回踢 ≤ 150 mV。输入等效噪声 ≤ 1 mV RMS。",
+            "en": "Resolve ±1 mV at all 15 PVT points with reset error ≤ 50 mV. Offset |μ| + 3σ ≤ 50 mV and kickback ≤ 150 mV. Input-referred noise ≤ 1 mV RMS."
+          },
+          "baseline": 1.7592726399259391e-22
+        }
+      }
+    },
+    {
+      "question": "Q4",
+      "formula": "vₙ² × E",
+      "unit": "V²·J",
+      "better": "min",
+      "metric": "v2E_V2J",
+      "dut": "comp_sa_q4.sp",
+      "slug": "ams-q4-comparator-noise-energy",
+      "title": {
+        "zh": "低噪声比较器",
+        "en": "Low-noise comparator"
+      },
+      "goal": {
+        "zh": "降低输入等效噪声均方值与单次判决最大能耗的乘积。",
+        "en": "Minimise input-referred noise variance × worst energy per decision."
+      },
+      "cases": {
+        "sky130": {
+          "constraint": {
+            "zh": "15 个 PVT 点均须正确判决 ±1 mV，复位残差 ≤ 50 mV。失调 |μ| + 3σ ≤ 40 mV，回踢 ≤ 100 mV。判决延时 ≤ 500 ps。",
+            "en": "Resolve ±1 mV at all 15 PVT points with reset error ≤ 50 mV. Offset |μ| + 3σ ≤ 40 mV and kickback ≤ 100 mV. Decision delay ≤ 500 ps."
+          },
+          "baseline": 1.4131779410050176e-20
+        },
+        "ihp_sg13g2": {
+          "constraint": {
+            "zh": "15 个 PVT 点均须正确判决 ±1 mV，复位残差 ≤ 50 mV。失调 |μ| + 3σ ≤ 40 mV，回踢 ≤ 100 mV。判决延时 ≤ 500 ps。",
+            "en": "Resolve ±1 mV at all 15 PVT points with reset error ≤ 50 mV. Offset |μ| + 3σ ≤ 40 mV and kickback ≤ 100 mV. Decision delay ≤ 500 ps."
+          },
+          "baseline": 9.504314279694716e-21
+        },
+        "gf180": {
+          "constraint": {
+            "zh": "15 个 PVT 点均须正确判决 ±1 mV，复位残差 ≤ 50 mV。失调 |μ| + 3σ ≤ 50 mV，回踢 ≤ 150 mV。判决延时 ≤ 600 ps。",
+            "en": "Resolve ±1 mV at all 15 PVT points with reset error ≤ 50 mV. Offset |μ| + 3σ ≤ 50 mV and kickback ≤ 150 mV. Decision delay ≤ 600 ps."
+          },
+          "baseline": 5.415589911028491e-20
+        }
+      }
+    },
+    {
+      "question": "Q5",
+      "formula": "tᵣₘₛ² × P",
+      "unit": "s²·W",
+      "better": "min",
+      "metric": "t2P_s2W",
+      "dut": "pd_ss.sp",
+      "slug": "ams-q5-phase-detector-jitter-power",
+      "title": {
+        "zh": "低抖动鉴相器",
+        "en": "Low-jitter phase detector"
+      },
+      "goal": {
+        "zh": "降低鉴相器锁定点附近的时间抖动均方值与总功耗的乘积。",
+        "en": "Minimise the product of mean-square timing jitter near lock and total power."
+      },
+      "cases": {
+        "sky130": {
+          "constraint": {
+            "zh": "15 个 PVT 点均能锁定，增益 ≥ 25 µA。典型增益 ≥ 50 µA，线性误差 ≤ 25%，锁定误差 ≤ 10%，功耗 ≤ 100 µW，回踢 ≤ 50 mV。",
+            "en": "Lock at all 15 PVT points with gain ≥ 25 µA. Nominal gain ≥ 50 µA, linearity error ≤ 25%, lock error ≤ 10%, power ≤ 100 µW and kickback ≤ 50 mV."
+          },
+          "baseline": 5.6287279558741285e-28
+        },
+        "ihp_sg13g2": {
+          "constraint": {
+            "zh": "15 个 PVT 点均能锁定，增益 ≥ 25 µA。典型增益 ≥ 50 µA，线性误差 ≤ 25%，锁定误差 ≤ 10%，功耗 ≤ 100 µW，回踢 ≤ 50 mV。",
+            "en": "Lock at all 15 PVT points with gain ≥ 25 µA. Nominal gain ≥ 50 µA, linearity error ≤ 25%, lock error ≤ 10%, power ≤ 100 µW and kickback ≤ 50 mV."
+          },
+          "baseline": 9.446744823311924e-28
+        },
+        "gf180": {
+          "constraint": {
+            "zh": "15 个 PVT 点均能锁定，增益 ≥ 25 µA。典型增益 ≥ 50 µA，线性误差 ≤ 25%，锁定误差 ≤ 10%，功耗 ≤ 100 µW，回踢 ≤ 50 mV。",
+            "en": "Lock at all 15 PVT points with gain ≥ 25 µA. Nominal gain ≥ 50 µA, linearity error ≤ 25%, lock error ≤ 10%, power ≤ 100 µW and kickback ≤ 50 mV."
+          },
+          "baseline": 1.113771252664863e-27
+        }
+      }
+    },
+    {
+      "question": "Q6",
+      "formula": "FoM",
+      "unit": "dB",
+      "better": "min_dB",
+      "metric": "FoM_dB",
+      "dut": "lcvco.sp",
+      "slug": "ams-q6-vco-fom",
+      "title": {
+        "zh": "低相噪压控振荡器",
+        "en": "Low-phase-noise VCO"
+      },
+      "goal": {
+        "zh": "在 TT、27 °C 下优化计入白噪声与闪烁噪声的振荡器优值，偏移频率为 1 MHz。",
+        "en": "Minimise VCO FoM at a 1 MHz offset including white and flicker noise at TT, 27 °C."
+      },
+      "cases": {
+        "sky130": {
+          "constraint": {
+            "zh": "中心频率 1.9–2.3 GHz，单调调谐范围 ≥ 1%，输出摆幅 ≥ 1.2 V，15 个 PVT 点均须起振。",
+            "en": "Centre frequency 1.9–2.3 GHz, monotonic tuning span ≥ 1%, swing ≥ 1.2 V. Start at all 15 PVT points."
+          },
+          "baseline": -185.4943622986739
+        },
+        "ihp_sg13g2": {
+          "constraint": {
+            "zh": "中心频率 1.9–2.3 GHz，单调调谐范围 ≥ 1%，输出摆幅 ≥ 0.8 V，15 个 PVT 点均须起振。",
+            "en": "Centre frequency 1.9–2.3 GHz, monotonic tuning span ≥ 1%, swing ≥ 0.8 V. Start at all 15 PVT points."
+          },
+          "baseline": -185.33654059367421
+        },
+        "gf180": {
+          "constraint": {
+            "zh": "中心频率 1.9–2.3 GHz，单调调谐范围 ≥ 1%，输出摆幅 ≥ 2 V，15 个 PVT 点均须起振。",
+            "en": "Centre frequency 1.9–2.3 GHz, monotonic tuning span ≥ 1%, swing ≥ 2 V. Start at all 15 PVT points."
+          },
+          "baseline": -180.2156272642895
+        }
+      }
+    },
+    {
+      "question": "Q7",
+      "formula": "max FoM (1/f³)",
+      "unit": "dB",
+      "better": "min_dB",
+      "metric": "FoM_flicker_worst_dB",
+      "dut": "lcvco.sp",
+      "slug": "ams-q7-vco-flicker-corner",
+      "title": {
+        "zh": "低闪烁噪声压控振荡器",
+        "en": "Low-flicker VCO"
+      },
+      "goal": {
+        "zh": "降低 27 °C 下 TT、SF、FS 三个工艺角中最差的 1/f³ 相位噪声优值。",
+        "en": "Minimise the worst 1/f³ phase-noise FoM across TT, SF and FS at 27 °C."
+      },
+      "cases": {
+        "sky130": {
+          "constraint": {
+            "zh": "中心频率 1.9–2.3 GHz，单调调谐范围 ≥ 1%，输出摆幅 ≥ 1.2 V，15 个 PVT 点均须起振。白噪声 FoM ≤ −182 dB。",
+            "en": "Centre frequency 1.9–2.3 GHz, monotonic tuning span ≥ 1%, swing ≥ 1.2 V. Start at all 15 PVT points. White-noise FoM ≤ −182 dB."
+          },
+          "baseline": -199.20680631230832
+        },
+        "ihp_sg13g2": {
+          "constraint": {
+            "zh": "中心频率 1.9–2.3 GHz，单调调谐范围 ≥ 1%，输出摆幅 ≥ 0.8 V，15 个 PVT 点均须起振。白噪声 FoM ≤ −182 dB。",
+            "en": "Centre frequency 1.9–2.3 GHz, monotonic tuning span ≥ 1%, swing ≥ 0.8 V. Start at all 15 PVT points. White-noise FoM ≤ −182 dB."
+          },
+          "baseline": -191.14213931893008
+        },
+        "gf180": {
+          "constraint": {
+            "zh": "中心频率 1.9–2.3 GHz，单调调谐范围 ≥ 1%，输出摆幅 ≥ 2 V，15 个 PVT 点均须起振。白噪声 FoM ≤ −180 dB。",
+            "en": "Centre frequency 1.9–2.3 GHz, monotonic tuning span ≥ 1%, swing ≥ 2 V. Start at all 15 PVT points. White-noise FoM ≤ −180 dB."
+          },
+          "baseline": -189.95963968309727
+        }
+      }
+    },
+    {
+      "question": "Q8",
+      "formula": "max TC",
+      "unit": "ppm/°C",
+      "better": "min",
+      "metric": "TC_worst_corners_ppm_per_C",
+      "dut": "osc_relax.sp",
+      "slug": "ams-q8-oscillator-temperature-drift",
+      "title": {
+        "zh": "低温漂片上振荡器",
+        "en": "Low-drift oscillator"
+      },
+      "goal": {
+        "zh": "从 −40 °C 到 125 °C 逐点扫温，降低五个工艺角中最大的频率温度系数。",
+        "en": "Sweep −40 °C to 125 °C and minimise the worst frequency temperature coefficient across five process corners."
+      },
+      "cases": {
+        "sky130": {
+          "constraint": {
+            "zh": "65 个工况均须起振。27 °C 下频率 1–10 MHz，功耗 ≤ 100 µW，电源灵敏度 ≤ 10%/V，摆幅 ≥ 0.9 V。",
+            "en": "Oscillate at all 65 points. At 27 °C, frequency 1–10 MHz, power ≤ 100 µW, supply sensitivity ≤ 10%/V and swing ≥ 0.9 V."
+          },
+          "baseline": 10.918810606071958
+        },
+        "ihp_sg13g2": {
+          "constraint": {
+            "zh": "65 个工况均须起振。27 °C 下频率 1–10 MHz，功耗 ≤ 100 µW，电源灵敏度 ≤ 10%/V，摆幅 ≥ 0.6 V。",
+            "en": "Oscillate at all 65 points. At 27 °C, frequency 1–10 MHz, power ≤ 100 µW, supply sensitivity ≤ 10%/V and swing ≥ 0.6 V."
+          },
+          "baseline": 40.8022486848043
+        },
+        "gf180": {
+          "constraint": {
+            "zh": "65 个工况均须起振。27 °C 下频率 1–10 MHz，功耗 ≤ 150 µW，电源灵敏度 ≤ 10%/V，摆幅 ≥ 1.65 V。",
+            "en": "Oscillate at all 65 points. At 27 °C, frequency 1–10 MHz, power ≤ 150 µW, supply sensitivity ≤ 10%/V and swing ≥ 1.65 V."
+          },
+          "baseline": 44.62073235418091
+        }
+      }
+    }
+  ]
+}

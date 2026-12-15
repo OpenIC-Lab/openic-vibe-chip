@@ -1,0 +1,403 @@
+{
+  "items": [
+    {
+      "series": "eSim",
+      "event": "IIT Bombay",
+      "category": "Outstanding",
+      "license": "GPL-3.0",
+      "year": 2025,
+      "pdk": "IHP SG13G2",
+      "awards": "https://esim-hackathon-2025.fossee.in/results/",
+      "id": "esim-2025-lna",
+      "title": {
+        "zh": "1.5 GHz 低噪声放大器",
+        "en": "1.5 GHz LNA"
+      },
+      "designer": "Vipul Sharma",
+      "repo": "https://github.com/engrvip123/eSim_marathon_IITB",
+      "brief": {
+        "zh": "作者报告的 1.55 GHz 仿真结果中，S₂₁ 达到 17.4 dB，S₂₂ 却只有 −0.4 dB。原设计尚未验证噪声系数。",
+        "en": "At 1.55 GHz the author reports simulated S₂₁ of 17.4 dB and S₂₂ of −0.4 dB. Noise figure was not simulated."
+      },
+      "objective": {
+        "zh": "在 1.55 GHz 保持 S₂₁ ≥ 17.4 dB，把 S₂₂ 降至 −10 dB 以下，直流功耗不超过复现值。",
+        "en": "At 1.55 GHz, keep S₂₁ ≥ 17.4 dB and bring S₂₂ below −10 dB without exceeding the reproduced DC power."
+      },
+      "steps": [
+        {
+          "zh": "核对器件耐压与原网表电源。固定电源、偏置条件和 50 Ω 端口，复测原电路。",
+          "en": "Check device voltage ratings and the actual supply. Fix the supply, bias conditions and 50 Ω ports for the baseline."
+        },
+        {
+          "zh": "调整输出匹配网络，计入无源损耗，复测 1.55–1.60 GHz 的四个 S 参数。",
+          "en": "Retune the output match, include passive losses and sweep all four S-parameters over 1.55–1.60 GHz."
+        },
+        {
+          "zh": "在更宽频带检查 K 和 |Δ|，注明扫频边界。能仿真噪声时，比较改动前后的噪声系数。",
+          "en": "Check K and |Δ| over a wider band and state its limits. Compare noise figures if supported."
+        }
+      ],
+      "metrics": [
+        "S₂₁ (dB)",
+        "S₂₂ (dB)",
+        "PDC (mW)",
+        "K, |Δ|"
+      ]
+    },
+    {
+      "series": "eSim",
+      "event": "IIT Bombay",
+      "category": "Outstanding",
+      "license": "GPL-3.0",
+      "year": 2022,
+      "pdk": "SKY130",
+      "awards": "https://hackathon.fossee.in/esim/results",
+      "id": "esim-2022-adc",
+      "title": {
+        "zh": "4 位两步式 Flash ADC",
+        "en": "4-bit two-step flash ADC"
+      },
+      "designer": "Jayanth Nedunuri",
+      "repo": "https://github.com/Jayanth-sharma/Mixed-signal-Two-Step-Flash-ADC",
+      "brief": {
+        "zh": "两级 2 位 Flash 量化器只需 6 个比较器。粗量化之后，级间残差必须先放大并充分建立，细量化才可靠。",
+        "en": "Two 2-bit flash stages use just six comparators. The amplified residue must settle before the fine stage can resolve its two bits."
+      },
+      "objective": {
+        "zh": "保留 6 个比较器，在 16 码无失码、传输曲线单调的条件下，缩短转换时间。",
+        "en": "Keep six comparators and shorten conversion time while preserving all 16 codes and a monotonic transfer curve."
+      },
+      "steps": [
+        {
+          "zh": "固定参考电压与输入范围，慢扫输入，提取 15 个转换阈值。",
+          "en": "Fix the reference and input range. Use a slow ramp to extract all 15 transition levels."
+        },
+        {
+          "zh": "对跨越粗量化边界的正反向阶跃，记录级间残差和最终码字。",
+          "en": "Step across each coarse boundary in both directions and capture the residue and final code."
+        },
+        {
+          "zh": "逐步提前读出，复查全量程码序与 DNL，标出首先出错的输入和时刻。",
+          "en": "Advance the readout, recheck code order and DNL over the full range, and identify the first failing input and time."
+        }
+      ],
+      "metrics": [
+        {
+          "zh": "转换时间 (ns)",
+          "en": "Conversion time (ns)"
+        },
+        {
+          "zh": "失码数",
+          "en": "Missing codes"
+        },
+        "DNL (LSB)"
+      ]
+    },
+    {
+      "series": "eSim",
+      "event": "IIT Bombay",
+      "category": "Outstanding",
+      "license": "GPL-3.0",
+      "year": 2022,
+      "pdk": "SKY130",
+      "awards": "https://hackathon.fossee.in/esim/results",
+      "id": "esim-2022-dac",
+      "title": {
+        "zh": "10 位 C–2C DAC",
+        "en": "10-bit C–2C DAC"
+      },
+      "designer": "Avishek Choudhary",
+      "repo": "https://github.com/avishekchoudhary/C2C_DAC_eSim_skywater130PDK",
+      "brief": {
+        "zh": "原作以模 1024 计数器驱动电容阵列。由 511 切换到 512 时，十位开关同时翻转，最容易暴露动态误差。",
+        "en": "A modulo-1024 counter drives the capacitor ladder. The 511-to-512 carry flips all ten bits, exposing dynamic errors."
+      },
+      "objective": {
+        "zh": "保持全码单调且峰值 |INL| 不劣于原设计，减小中点进位时的毛刺。",
+        "en": "Reduce the midscale glitch while keeping the transfer monotonic and peak |INL| no worse than the baseline."
+      },
+      "steps": [
+        {
+          "zh": "固定参考电压、时钟和负载，按相同建立时间读取 1024 码，采用端点法计算 INL、DNL。",
+          "en": "Fix the reference, clock and load. Sample all 1,024 codes after the same settling interval and use endpoint INL and DNL."
+        },
+        {
+          "zh": "对 511 ↔ 512 双向跳变，用相同积分窗口计算输出相对理想阶跃的绝对误差面积。",
+          "en": "For 511 ↔ 512 in both directions, integrate absolute error from the ideal step over identical windows."
+        },
+        {
+          "zh": "调整开关尺寸或时序，复查全码线性度并报告两个方向中较大的误差面积。",
+          "en": "Tune switch sizing or timing, recheck full-code linearity and report the larger of the two error areas."
+        }
+      ],
+      "metrics": [
+        {
+          "zh": "误差面积 (V·s)",
+          "en": "Error area (V·s)"
+        },
+        "INL (LSB)",
+        "DNL (LSB)"
+      ]
+    },
+    {
+      "series": "eSim",
+      "event": "IIT Bombay",
+      "category": "Excellent",
+      "license": "GPL-3.0",
+      "year": 2025,
+      "pdk": "IHP SG13G2",
+      "awards": "https://esim-hackathon-2025.fossee.in/results/",
+      "id": "esim-2025-bgr",
+      "title": {
+        "zh": "BiCMOS 带隙基准",
+        "en": "BiCMOS bandgap reference"
+      },
+      "designer": "Nagaraj Venkatesh Reddy",
+      "repo": "https://github.com/Knavere29/Bandgap-Reference-Circuit",
+      "brief": {
+        "zh": "在 1.3 V 供电、XR3 为 2 kΩ 时，作者报告 −20 至 85 °C 的仿真温度系数约为 6.85 ppm/°C。",
+        "en": "With a 1.3 V supply and XR3 at 2 kΩ, the author reports a simulated temperature coefficient of about 6.85 ppm/°C from −20 to 85 °C."
+      },
+      "objective": {
+        "zh": "维持 1 V 标称输出，降低全温区温漂，同时控制静态电流。",
+        "en": "Reduce drift across the full temperature range at a nominal 1 V output while controlling quiescent current."
+      },
+      "steps": [
+        {
+          "zh": "复现 1.3 V 下的温扫，记录 25 °C 输出、全温区极值与静态电流。",
+          "en": "Repeat the 1.3 V sweep and record the 25 °C output, extrema and quiescent current."
+        },
+        {
+          "zh": "固定温度步长，以峰峰值除以 25 °C 输出和 105 °C 温差，换算为 ppm/°C。",
+          "en": "Fix the temperature step. Divide peak-to-peak variation by the 25 °C output and the 105 °C span, then convert to ppm/°C."
+        },
+        {
+          "zh": "扫描电阻比。仅比较 25 °C 电压误差与最大静态电流均未增大的方案。",
+          "en": "Sweep resistor ratios. Compare only variants that increase neither voltage error at 25 °C nor peak quiescent current."
+        }
+      ],
+      "metrics": [
+        "TC (ppm/°C)",
+        "Vref (V)",
+        "Iq (µA)"
+      ]
+    },
+    {
+      "series": "eSim",
+      "event": "IIT Bombay",
+      "category": "Outstanding",
+      "license": "Apache-2.0",
+      "year": 2022,
+      "pdk": "SKY130",
+      "awards": "https://hackathon.fossee.in/esim/results",
+      "id": "esim-2022-window",
+      "title": {
+        "zh": "窗口比较器与模 16 计数器",
+        "en": "Window comparator & mod-16 counter"
+      },
+      "designer": "Milad Vafaieenezhad",
+      "repo": "https://github.com/miladvafaieenezhad/Mixed-Signal-SoC-design-Marathon-using-eSim-SKY130",
+      "brief": {
+        "zh": "原作让窗口比较器触发 4 位计数器，由计数值选通 16 路输入中的一路。阈值附近的重复翻转会选错通道。",
+        "en": "A window comparator clocks a 4-bit counter that selects one of 16 inputs. Chatter near a threshold can select the wrong channel."
+      },
+      "objective": {
+        "zh": "在缓慢过阈值且叠加扰动时，每次有效穿越只触发一次计数。",
+        "en": "Keep exactly one count per valid window crossing under slowly varying inputs with added disturbances."
+      },
+      "steps": [
+        {
+          "zh": "固定上下阈值，以无噪声斜坡确定计数边沿，核对复位与 15 → 0 回绕。",
+          "en": "Fix both thresholds, determine the active edge with a clean ramp and check reset and rollover from 15 to 0."
+        },
+        {
+          "zh": "在两个边界叠加相同的一组扰动，逐次比对计数值和选通输出。",
+          "en": "Apply the same disturbance sequence near both boundaries. Compare each count and selected output with the clean reference."
+        },
+        {
+          "zh": "调整迟滞或去抖时序，记录误计、漏计与附加延迟，并复测窄脉冲。",
+          "en": "Tune hysteresis or debounce timing. Report extra and missed counts and added latency, then retest narrow pulses."
+        }
+      ],
+      "metrics": [
+        {
+          "zh": "误计次数",
+          "en": "Extra counts"
+        },
+        {
+          "zh": "漏计次数",
+          "en": "Missed counts"
+        },
+        {
+          "zh": "附加延迟 (ns)",
+          "en": "Added latency (ns)"
+        }
+      ]
+    },
+    {
+      "id": "cac-2025-ota",
+      "title": {
+        "zh": "电流镜 OTA 自动设计",
+        "en": "Current-mirror OTA synthesis"
+      },
+      "series": "Code-a-Chip",
+      "year": 2025,
+      "event": "ISSCC",
+      "category": {
+        "zh": "入选作品",
+        "en": "Accepted notebook"
+      },
+      "designer": "Alec S. Adair",
+      "pdk": "SKY130",
+      "license": "Apache-2.0",
+      "awards": "https://github.com/sscs-ose/sscs-ose-code-a-chip.github.io/blob/main/ISSCC25/README.md",
+      "repo": "https://github.com/sscs-ose/sscs-ose-code-a-chip.github.io/tree/main/ISSCC25/accepted_notebooks/current_mirror_ota_optimization",
+      "brief": {
+        "zh": "原作从增益、带宽与稳定性要求出发选择低功耗工作点，再用 ALIGN 生成版图、Magic 提取寄生参数。",
+        "en": "The notebook selects a low-power bias point under gain, bandwidth and stability constraints, generates a layout with ALIGN and extracts parasitics with Magic."
+      },
+      "objective": {
+        "zh": "在原题指定的工艺角、电源和温度下，找出后仿仍满足全部规格的最低功耗方案。",
+        "en": "Find the lowest-power candidate that meets all specifications after extraction across the original process, supply and temperature cases."
+      },
+      "steps": [
+        {
+          "zh": "从笔记本读取目标规格与负载，复跑器件查找表和原设计。",
+          "en": "Read the targets and load from the notebook. Regenerate the device tables and reproduce the reference design."
+        },
+        {
+          "zh": "扫描尺寸和偏置，分别保留最低功耗与最大稳定裕量的候选点。",
+          "en": "Sweep sizes and bias. Keep candidates for both minimum power and maximum stability margin."
+        },
+        {
+          "zh": "生成版图并提取寄生参数。逐角对比前后仿，记录最先失效的规格。",
+          "en": "Generate layouts and extract parasitics. Compare pre- and post-layout results at every corner and identify the first specification to fail."
+        }
+      ],
+      "metrics": [
+        {
+          "zh": "功耗 (µW)",
+          "en": "Power (µW)"
+        },
+        "A₀ (dB)",
+        "GBW (MHz)",
+        "PM (°)"
+      ]
+    },
+    {
+      "series": "Code-a-Chip",
+      "event": "VLSI",
+      "year": 2026,
+      "category": "Travel Grant",
+      "awards": "https://github.com/sscs-ose/sscs-ose-code-a-chip.github.io/blob/main/VLSI26/README.md",
+      "id": "cac-2026-dynamic",
+      "title": {
+        "zh": "Rₒₙ/gₘ 动态放大器",
+        "en": "Rₒₙ/gₘ dynamic amplifier"
+      },
+      "designer": {
+        "zh": "Nithin P 等",
+        "en": "Nithin P et al."
+      },
+      "pdk": "IHP SG13G2",
+      "license": "Apache-2.0",
+      "repo": "https://github.com/sscs-ose/sscs-ose-code-a-chip.github.io/tree/main/VLSI26/accepted_notebooks/Wr%C3%B8ngm",
+      "brief": {
+        "zh": "原作用导通电阻与跨导的比值选取器件尺寸，同时考虑大信号充放电和小信号建立过程。",
+        "en": "The design method uses the ratio of on-resistance to transconductance to size devices for both large-signal charging and small-signal settling."
+      },
+      "objective": {
+        "zh": "固定输入阶跃、负载和能量预算，缩短三个工艺角中最慢的建立时间。",
+        "en": "Shorten the worst settling time over three process corners at a fixed input step, load and energy budget."
+      },
+      "steps": [
+        {
+          "zh": "按原作重建 TT、SS、FF 三组查找表，固定时钟相位与误差带。",
+          "en": "Recreate the TT, SS and FF tables. Fix clock phases and the settling error band."
+        },
+        {
+          "zh": "逐角记录输出进入误差带并保持到采样时刻的时间，未建立的工况单列。",
+          "en": "Measure time to enter and stay in the error band until sampling at each corner. Flag unsettled cases."
+        },
+        {
+          "zh": "调整末级尺寸和偏置，对同一组参数复测三个角，逐周期积分供电能量。",
+          "en": "Tune the final stage and bias, then use one parameter set across all corners and integrate supply energy per cycle."
+        }
+      ],
+      "metrics": [
+        {
+          "zh": "建立时间 (ns)",
+          "en": "Settling time (ns)"
+        },
+        {
+          "zh": "采样误差 (%)",
+          "en": "Sample error (%)"
+        },
+        {
+          "zh": "每周期能量 (fJ)",
+          "en": "Energy/cycle (fJ)"
+        }
+      ]
+    },
+    {
+      "series": "Code-a-Chip",
+      "event": "VLSI",
+      "year": 2026,
+      "category": "Travel Grant",
+      "awards": "https://github.com/sscs-ose/sscs-ose-code-a-chip.github.io/blob/main/VLSI26/README.md",
+      "id": "cac-2026-cabagent",
+      "title": {
+        "zh": "CABAgent 比较器版图",
+        "en": "CABAgent comparator layout"
+      },
+      "designer": {
+        "zh": "Jinhai Hu 等",
+        "en": "Jinhai Hu et al."
+      },
+      "pdk": "SKY130",
+      "license": "BSD-3-Clause",
+      "repo": "https://github.com/sscs-ose/sscs-ose-code-a-chip.github.io/tree/main/VLSI26/accepted_notebooks/CABAgent",
+      "brief": {
+        "zh": "CABAgent 将电路网表、版图、物理验证与前后仿结果配对。用其中的比较器流程，可以追踪寄生参数带来的延迟。",
+        "en": "CABAgent pairs netlists with layouts, physical checks and pre- and post-layout results. Its comparator flow can reveal delay due to parasitics."
+      },
+      "objective": {
+        "zh": "锁定比较器网表与器件尺寸，通过布局布线降低提取后的最坏判决延迟。",
+        "en": "Keep the comparator netlist and device sizes fixed. Reduce the worst extracted decision delay through placement and routing."
+      },
+      "steps": [
+        {
+          "zh": "选定同一个 COMP 样例，记录网表版本、输入过驱动、负载和判决阈值。",
+          "en": "Use one COMP case. Record its netlist revision, input overdrive, load and decision threshold."
+        },
+        {
+          "zh": "比较两种布局布线。每版均需通过 DRC、LVS，再以相同规则提取寄生参数。",
+          "en": "Compare two layouts. Require clean DRC and LVS for each and use the same parasitic extraction settings."
+        },
+        {
+          "zh": "对正负输入分别做前后仿，报告最坏延迟和面积。错误判决或超时均记为失败。",
+          "en": "Run both input polarities before and after extraction. Report worst delay and area. Count wrong decisions and timeouts as failures."
+        }
+      ],
+      "metrics": [
+        "DRC / LVS",
+        {
+          "zh": "判决延迟 (ps)",
+          "en": "Decision delay (ps)"
+        },
+        {
+          "zh": "面积 (µm²)",
+          "en": "Area (µm²)"
+        }
+      ]
+    }
+  ],
+  "call": {
+    "url": "https://www.smacd-conference.org/authors/open-source-design-challenge",
+    "name": "SMACD 2027 · Open-Source Design Challenge",
+    "note": {
+      "zh": "新赛项 · 论文和仓库提交截止 2027 年 2 月 19 日。主办方会永久收录成功复现的作品，名次另计。",
+      "en": "New event · Paper and repository due 19 February 2027. Organisers will permanently index reproduced entries independently of prizes."
+    }
+  }
+}

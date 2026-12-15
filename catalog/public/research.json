@@ -1,0 +1,120 @@
+{
+  "ai-for-chip": {
+    "name": "AI for Chip",
+    "question": {
+      "zh": "AI能和你一起创造出全新的电路架构或设计方法学吗？",
+      "en": "Can you and AI invent a new circuit architecture or design methodology?"
+    },
+    "intent": {
+      "zh": "让 AI 参与提出假设、推导和反驳。从常见电路功能出发，探索新架构、新理论或能迁移到其他电路的设计方法。",
+      "en": "Work with AI to propose, derive and challenge a hypothesis. Explore new architectures, theory or design methods that transfer to other circuits."
+    },
+    "topics": [
+      [
+        {
+          "zh": "新架构",
+          "en": "Architecture"
+        },
+        {
+          "zh": "给定同一传输特性，AI 能找出另一种实现机理吗？",
+          "en": "Can AI find a different mechanism for the same transfer function?"
+        },
+        {
+          "zh": "选一个放大器或转换器，先写出传统拓扑的限制，再让 AI 提出不同的信号路径。画出关键节点，推导一项性能变化，并用同条件仿真寻找反例。",
+          "en": "Choose an amplifier or converter. Identify a limitation of the baseline, then let AI propose a new signal path. Derive a prediction and look for counterexamples in matched simulations."
+        }
+      ],
+      [
+        {
+          "zh": "新理论",
+          "en": "Theory"
+        },
+        {
+          "zh": "能否从一组反常的仿真结果中，推导出新的设计关系？",
+          "en": "Can unexpected simulations lead to a new design relation?"
+        },
+        {
+          "zh": "请 AI 给出可检验的近似式和成立条件。预留器件尺寸或工艺角做盲测，与已有模型比较误差，并报告关系失效的第一个反例。",
+          "en": "Ask AI for a testable approximation and its assumptions. Hold out sizes or process corners, compare errors to existing models and report a counterexample."
+        }
+      ],
+      [
+        {
+          "zh": "新方法",
+          "en": "Methodology"
+        },
+        {
+          "zh": "AI 发现的设计步骤，能在另一类电路上复用吗？",
+          "en": "Can an AI-derived design method transfer to another circuit family?"
+        },
+        {
+          "zh": "把设计决策写成可重复的流程，在另一种拓扑上独立复验。保留人工基线和移除 AI 关键步骤的对照，说明改善来自哪一步。",
+          "en": "Write down a repeatable procedure and test it on another topology. Compare against a manual baseline and an ablation without the key AI step."
+        }
+      ]
+    ],
+    "role": {
+      "zh": "指出 AI 提出了哪条新假设、推导或结构，哪些由人判断和修正。只调参或复现已有拓扑可先去每日一题。",
+      "en": "Identify the original hypothesis, derivation or structure AI proposed and the human decisions that refined it. Use daily practice for tuning or reproduction alone."
+    }
+  },
+  "chip-for-ai": {
+    "name": "Chip for AI",
+    "question": {
+      "zh": "什么样的电路架构，对AI自动化设计更友好？",
+      "en": "Which circuit architectures make it easier for AI to automate design?"
+    },
+    "intent": {
+      "zh": "从架构入手，把依赖经验的匹配、补偿或布局决策，转化成 AI 可以搜索、生成和验证的设计变量。",
+      "en": "Rethink the architecture so matching, compensation or placement decisions become variables an AI can search, generate and verify."
+    },
+    "topics": [
+      [
+        {
+          "zh": "版图生成",
+          "en": "Layout generation"
+        },
+        {
+          "zh": "能否把精确匹配的难题，改写成重复单元的排列问题？",
+          "en": "Can an array of repeating cells replace a difficult matching problem?"
+        },
+        {
+          "zh": "在同一 PDK 和相同指标下，让同一个 Agent 分别为传统结构和新结构生成版图。比较人工约束数、DRC/LVS 通过率和寄生提取后的失配，记录面积代价。",
+          "en": "Use one agent, PDK and specification for both layouts. Compare manual constraints, DRC/LVS pass rates and mismatch after extraction. Report the area trade-off."
+        }
+      ],
+      [
+        {
+          "zh": "数字校准",
+          "en": "Calibration"
+        },
+        {
+          "zh": "哪些模拟精度要求可以交给数字反馈？",
+          "en": "Which accuracy requirements can move into a digital loop?"
+        },
+        {
+          "zh": "挑选一个基准源，把最敏感的参数变成可观测、可校准的量。固定 AI 的仿真预算，比较新旧架构在工艺角、温度和电源变化下的达标率与功耗。",
+          "en": "Turn a sensitive reference parameter into a measurable, adjustable quantity. At a fixed simulation budget, compare success rates across PVT and power consumption."
+        }
+      ],
+      [
+        {
+          "zh": "工艺迁移",
+          "en": "Portability"
+        },
+        {
+          "zh": "换一套工艺，能否只让 AI 重建少量单元？",
+          "en": "Can AI port a circuit by rebuilding only a few cells?"
+        },
+        {
+          "zh": "定义单元接口与可替换部分，在两套可用的工艺中复用同一份生成规则。报告自动迁移覆盖率、人工改动和性能损失，指出迁移失败的边界。",
+          "en": "Define replaceable cells and reuse generation rules on two available processes. Report coverage, manual edits, performance losses and failure cases."
+        }
+      ]
+    ],
+    "role": {
+      "zh": "说明架构如何改变 AI 面对的设计空间、约束或验证过程。用相同的 Agent 和预算对照原方案。",
+      "en": "Explain how the architecture changes the AI design space, constraints or verification effort. Compare using the same agent and budget."
+    }
+  }
+}

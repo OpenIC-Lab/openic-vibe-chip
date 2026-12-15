@@ -1,6 +1,6 @@
 # OpenIC Vibe Chip · private
 
-赛事组织方工作区。只向选手交付通过验证的工具镜像，评测脚本、参考解、选手设计、账号凭据不随镜像分发。
+赛事组织方工作区，保持私有。赛题维护入口见[题库发布](#题库发布)。只向选手交付通过验证的工具镜像，评测脚本、参考解、选手设计、账号凭据不随镜像分发。
 
 ## 本地热身题
 
@@ -32,7 +32,7 @@ docker run --rm --network none -it -v "$PWD/work:/work" vibe-chip:local
 
 ## 赛事接口
 
-在私有 openic-server 里维护赛程。所有路径以 `/api/v1` 为前缀，时间为 Unix 毫秒。先在隔离测试环境验证周赛和月赛的场次、镜像和题目。此仓库没有自动发布、生产排期或自动取件任务。
+在私有 openic-server 里维护赛程。所有路径以 `/api/v1` 为前缀，时间为 Unix 毫秒。先在隔离测试环境验证周赛和月赛的场次、镜像和题目。正式比赛继续由管理员排期。每小时的展示题库同步不会排期、取件或提前发布赛题。
 
 - `GET /vibe?round=1` 返回指定场次。省略场次时优先使用直播中的场次。未开赛不返回题面。
 - 登录用户通过 `PUT /vibe/1/entry` 写入 `{"kind":"race","enabled":true,"agent":"agent-01","harness":"Pi","model":""}`。观赛预约使用 `watch`。各自可独立取消，比赛开始后锁定参赛名单。报名时告知选手，现场和榜单公开 Agent 名称、工具、模型、GitHub 头像和用户名。
@@ -49,6 +49,29 @@ docker run --rm --network none -it -v "$PWD/work:/work" vibe-chip:local
 
 原创题使用 `"origin":"original"`。改编题使用 `"origin":"open-source"`，且 `credits` 数组中的每个项目需提供 `name`、`url`（公开 HTTPS 项目链接）与 `license`。保留各项目要求的许可文件和版权声明。公开链接使用项目主页，避免提前泄露题面。
 
-## 每日练习
+## 题库发布
 
-`python3 import_rtllm.py 本地RTLLM目录 本地openic-site目录` 从 [RTLLM](https://github.com/hkust-zhiyao/RTLLM) 固定版本读取 46 道题的题面、测试台、数据和 MIT 许可，生成网站练习库。只使用 Icarus Verilog 13.0 中对齐参考模块名后上游测试通过的题目。测试结果只用于初筛。参考 RTL 不进入提示词或网站。模拟热身样本保留在私有工具仓库，不进入比赛排期。
+题库维护在本仓库的 `chateda` 分支。仓库保持私有。`catalog/public` 只放已审阅、允许展示给平台访客的内容。提交前检查文件中的文本、链接、署名、许可证和测试向量。不要把参考实现、未开赛题目、隐藏用例、提交件、令牌或内部路径写入这些文件。
+
+| 维护对象 | 编辑位置 | 交付文件 |
+| --- | --- | --- |
+| 模拟每日题与配对 | [原始目录](catalog/sources/analog.json)，在 [导入脚本](import_analog.py) 维护固定版本与署名规则 | [analog.json](catalog/public/analog.json) |
+| 数字每日题 | [RTLLM 选择与导入脚本](import_rtllm.py)，只导入许可、题面及公开测试输入 | [digital.json](catalog/public/digital.json) |
+| 历届冠军 | 直接维护各届档案、来源、指标与评分类型 | [champions.json](catalog/public/champions.json) |
+| 同片运放 | 直接维护原题、负载、选通、版图散列与指标边界 | [podium.json](catalog/public/podium.json) |
+| 获奖作品 | 直接维护原作 `brief`、改编题 `objective`、验证步骤与指标，`call` 为可选征题公告 | [awards.json](catalog/public/awards.json) |
+| 性能挑战 | 直接维护上游版本、镜像摘要和各题按工艺划分的 `cases` | [limits.json](catalog/public/limits.json) |
+| 长期科研方向 | 直接维护两个方向的简介及选题，每个选题包含名称、问题和实验 | [research.json](catalog/public/research.json) |
+
+### 整理与提交
+
+1. 维护上表相应源文件。保留已发布的 ID，避免破坏选手收藏与分享链接。每个双语文案使用 `{"zh":"中文","en":"English"}`。每日练习条目沿用 `zh`、`en` 和独立的题目字段。新增工艺时为每道性能题补齐该工艺的基线与约束。更新题面无需重新发布网页。新增评分算法或改变数据结构时需同步升级消费者。
+2. 在仓库根目录运行 `python3 prepare_catalog.py`。脚本整理模拟练习，检查目录、重复字段、编号、工艺覆盖和体积，输出与后端相同的 SHA-256 快照版本。普通更新直接保留现有数字题包。
+3. 更新数字题时，下载 [RTLLM 固定版本 ZIP](https://codeload.github.com/hkust-zhiyao/RTLLM/zip/51ed553d0ffd32797a1a0a13e051656bf302c81f)，运行 `python3 prepare_catalog.py --rtllm-zip /path/to/RTLLM.zip`。脚本按白名单读取归档中的文件，不执行上游代码。也可用单独的 `import_rtllm.py` 从已有离线源目录导入。
+4. 将变动的源资料及对应的 `catalog/public/*.json` 放在同一次提交中。若版本回退，恢复这一组文件。服务端仅请求上述七个展示文件，其他目录不会同步。
+
+### 后端同步
+
+`openic-server` 主进程启动时和每小时读取 GitHub 目录列表，依据 Git blob SHA 直接下载有变化的文件。校验整批数据后原子更新缓存。下载或校验失败继续展示上一份。前端按需从 `/api/v1/vibe/catalog?section=…` 取数，切换页面或刷新时读取最新快照。研究记录和正式赛程仍由后端独立管理。
+
+首次启用顺序为私有题库、后端、前端。仅向后端配置 `OPENIC_VIBE_CATALOG_TOKEN`，限定为本仓库的 Contents 只读权限。默认 `OPENIC_VIBE_CATALOG_REF=chateda`、`OPENIC_VIBE_CATALOG_INTERVAL=1h`。在独立验收环境将 `OPENIC_VIBE_CATALOG_DIR` 指向本仓库的 `catalog/public` 绝对路径，即可让前后端契约用例使用同一套数据。后端首次成功同步前且没有有效缓存时，题库接口返回 503。

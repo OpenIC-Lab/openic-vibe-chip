@@ -1,0 +1,523 @@
+[
+  {
+    "id": "opamp-2025-2",
+    "kind": "bandwidth",
+    "series": "OP-AMP",
+    "year": 2025,
+    "title": {
+      "zh": "低功耗宽带运放",
+      "en": "Low-power wideband op-amp"
+    },
+    "event": {
+      "zh": "日本运放设计竞赛",
+      "en": "Japan Op-Amp Design Contest"
+    },
+    "division": {
+      "zh": "仿真组 · 第 2 组冠军",
+      "en": "Simulation · Division 2 winner"
+    },
+    "designer": "待鳥維吹",
+    "school": {
+      "zh": "佐贺大学",
+      "en": "Saga University"
+    },
+    "record": 2.385e+21,
+    "unit": {
+      "zh": "分",
+      "en": "pts"
+    },
+    "headline": {
+      "zh": "冠军报告得分",
+      "en": "Reported score"
+    },
+    "brief": {
+      "zh": "卫冕设计将功耗从 9.56 µW 降至 3.57 µW，增益带宽积提高到上届的 4.66 倍，输入噪声却有所上升。还能把噪声降下来吗？",
+      "en": "In a repeat win, power fell from 9.56 to 3.57 µW. GBW rose 4.66×, but input noise increased. Can you reduce it?"
+    },
+    "test": {
+      "zh": "原赛采用修订版 0.18 µm 模型。按原题测量 GBW 和相位裕度，对 0.1 Hz 至 1 MHz 的输入等效噪声积分。先核查增益、摆幅、失真等全部参赛条件。",
+      "en": "Use the contest’s modified 0.18 µm model, GBW and phase margin definitions. Integrate input noise from 0.1 Hz to 1 MHz. Check all rules including gain, swing and distortion."
+    },
+    "formula": "GBW × PM / (P² × Rₒᵤₜ × Vₙ)",
+    "scoringNote": {
+      "zh": "计分单位为 Hz、度、W、Ω、V。",
+      "en": "Score in Hz, degrees, W, Ω and V."
+    },
+    "metrics": [
+      {
+        "key": "power_uW",
+        "name": {
+          "zh": "功耗",
+          "en": "Power"
+        },
+        "unit": "µW",
+        "value": 3.57,
+        "max": 100000
+      },
+      {
+        "key": "rout_ohm",
+        "name": {
+          "zh": "输出电阻",
+          "en": "Output resistance"
+        },
+        "unit": "Ω",
+        "value": 6.8
+      },
+      {
+        "key": "noise_mV",
+        "name": {
+          "zh": "输入等效噪声",
+          "en": "Input noise"
+        },
+        "unit": "mV",
+        "value": 4.6
+      },
+      {
+        "key": "gbw_MHz",
+        "name": {
+          "zh": "增益带宽积",
+          "en": "GBW"
+        },
+        "unit": "MHz",
+        "value": 13.8,
+        "min": 1
+      },
+      {
+        "key": "pm_deg",
+        "name": {
+          "zh": "相位裕度",
+          "en": "Phase margin"
+        },
+        "unit": "°",
+        "value": 68.7,
+        "min": 45,
+        "max": 180
+      }
+    ],
+    "awards": "https://www.opamp-contest.org/2025/ranking.html",
+    "report": "https://www.opamp-contest.org/2025/ALL-2025.pdf#page=54",
+    "rules": "https://www.opamp-contest.org/2025/sim.html"
+  },
+  {
+    "id": "opamp-2024-2",
+    "kind": "bandwidth",
+    "series": "OP-AMP",
+    "year": 2024,
+    "title": {
+      "zh": "低功耗宽带运放",
+      "en": "Low-power wideband op-amp"
+    },
+    "event": {
+      "zh": "日本运放设计竞赛",
+      "en": "Japan Op-Amp Design Contest"
+    },
+    "division": {
+      "zh": "仿真组 · 第 2 组冠军",
+      "en": "Simulation · Division 2 winner"
+    },
+    "designer": "待鳥維吹",
+    "school": {
+      "zh": "佐贺大学",
+      "en": "Saga University"
+    },
+    "record": 107500000000000000000,
+    "unit": {
+      "zh": "分",
+      "en": "pts"
+    },
+    "headline": {
+      "zh": "冠军报告得分",
+      "en": "Reported score"
+    },
+    "brief": {
+      "zh": "功耗在分母里占两次方。降低偏置电流后，你还能保持带宽、相位裕度和低输出电阻吗？",
+      "en": "Power is squared in the denominator. How far can you cut bias current while preserving bandwidth, phase margin and low output resistance?"
+    },
+    "test": {
+      "zh": "原赛采用修订版 0.18 µm 模型。按原题测量 GBW 和相位裕度，对 0.1 Hz 至 1 MHz 的输入等效噪声积分。先核查增益、摆幅、失真等全部参赛条件。",
+      "en": "Use the contest’s modified 0.18 µm model, GBW and phase margin definitions. Integrate input noise from 0.1 Hz to 1 MHz. Check all rules including gain, swing and distortion."
+    },
+    "formula": "GBW × PM / (P² × Rₒᵤₜ × Vₙ)",
+    "scoringNote": {
+      "zh": "计分单位为 Hz、度、W、Ω、V。",
+      "en": "Score in Hz, degrees, W, Ω and V."
+    },
+    "metrics": [
+      {
+        "key": "power_uW",
+        "name": {
+          "zh": "功耗",
+          "en": "Power"
+        },
+        "unit": "µW",
+        "value": 9.56,
+        "max": 100000
+      },
+      {
+        "key": "rout_ohm",
+        "name": {
+          "zh": "输出电阻",
+          "en": "Output resistance"
+        },
+        "unit": "Ω",
+        "value": 6.81
+      },
+      {
+        "key": "noise_mV",
+        "name": {
+          "zh": "输入等效噪声",
+          "en": "Input noise"
+        },
+        "unit": "mV",
+        "value": 3.26
+      },
+      {
+        "key": "gbw_MHz",
+        "name": {
+          "zh": "增益带宽积",
+          "en": "GBW"
+        },
+        "unit": "MHz",
+        "value": 2.96,
+        "min": 1
+      },
+      {
+        "key": "pm_deg",
+        "name": {
+          "zh": "相位裕度",
+          "en": "Phase margin"
+        },
+        "unit": "°",
+        "value": 73.7,
+        "min": 45,
+        "max": 180
+      }
+    ],
+    "awards": "https://www.opamp-contest.org/2024/ranking.html",
+    "report": "https://www.opamp-contest.org/2024/ALL-2024.pdf#page=25",
+    "rules": "https://www.opamp-contest.org/2024/sim.html"
+  },
+  {
+    "id": "opamp-2023-2",
+    "kind": "bandwidth",
+    "series": "OP-AMP",
+    "year": 2023,
+    "title": {
+      "zh": "低功耗宽带运放",
+      "en": "Low-power wideband op-amp"
+    },
+    "event": {
+      "zh": "日本运放设计竞赛",
+      "en": "Japan Op-Amp Design Contest"
+    },
+    "division": {
+      "zh": "仿真组 · 第 2 组冠军",
+      "en": "Simulation · Division 2 winner"
+    },
+    "designer": "木原滉貴",
+    "school": {
+      "zh": "日本防卫大学校",
+      "en": "National Defense Academy of Japan"
+    },
+    "record": 100930000000000000000,
+    "unit": {
+      "zh": "分",
+      "en": "pts"
+    },
+    "headline": {
+      "zh": "冠军报告得分",
+      "en": "Reported score"
+    },
+    "brief": {
+      "zh": "功耗在分母里占两次方。降低偏置电流后，你还能保持带宽、相位裕度和低输出电阻吗？",
+      "en": "Power is squared in the denominator. How far can you cut bias current while preserving bandwidth, phase margin and low output resistance?"
+    },
+    "test": {
+      "zh": "原赛采用修订版 0.18 µm 模型。按原题测量 GBW 和相位裕度，对 0.1 Hz 至 1 MHz 的输入等效噪声积分。先核查增益、摆幅、失真等全部参赛条件。",
+      "en": "Use the contest’s modified 0.18 µm model, GBW and phase margin definitions. Integrate input noise from 0.1 Hz to 1 MHz. Check all rules including gain, swing and distortion."
+    },
+    "formula": "GBW × PM / (P² × Rₒᵤₜ × Vₙ)",
+    "scoringNote": {
+      "zh": "计分单位为 Hz、度、W、Ω、V。",
+      "en": "Score in Hz, degrees, W, Ω and V."
+    },
+    "metrics": [
+      {
+        "key": "power_uW",
+        "name": {
+          "zh": "功耗",
+          "en": "Power"
+        },
+        "unit": "µW",
+        "value": 14.227,
+        "max": 100000
+      },
+      {
+        "key": "rout_ohm",
+        "name": {
+          "zh": "输出电阻",
+          "en": "Output resistance"
+        },
+        "unit": "Ω",
+        "value": 9.7069
+      },
+      {
+        "key": "noise_mV",
+        "name": {
+          "zh": "输入等效噪声",
+          "en": "Input noise"
+        },
+        "unit": "mV",
+        "value": 3.77
+      },
+      {
+        "key": "gbw_MHz",
+        "name": {
+          "zh": "增益带宽积",
+          "en": "GBW"
+        },
+        "unit": "MHz",
+        "value": 10,
+        "min": 1
+      },
+      {
+        "key": "pm_deg",
+        "name": {
+          "zh": "相位裕度",
+          "en": "Phase margin"
+        },
+        "unit": "°",
+        "value": 74.709,
+        "min": 45,
+        "max": 180
+      }
+    ],
+    "awards": "https://www.opamp-contest.org/2023/ranking.html",
+    "report": "https://www.opamp-contest.org/2023/ALL-2023.pdf#page=55",
+    "rules": "https://www.opamp-contest.org/2023/sim.html"
+  },
+  {
+    "id": "smacd-2024-dac",
+    "kind": "dac",
+    "series": "SMACD",
+    "year": 2024,
+    "title": {
+      "zh": "超低功耗 8 位 DAC",
+      "en": "Ultra-low-power 8-bit DAC"
+    },
+    "event": "SMACD · IC Design Contest",
+    "division": {
+      "zh": "两项获胜设计之一",
+      "en": "One of two winning designs"
+    },
+    "designer": "Andreas Tsiougkos",
+    "school": {
+      "zh": "塞萨洛尼基亚里士多德大学",
+      "en": "Aristotle University of Thessaloniki"
+    },
+    "record": 118.2,
+    "unit": "pA",
+    "headline": {
+      "zh": "全码参考电流上限",
+      "en": "Reference current bound"
+    },
+    "brief": {
+      "zh": "遍历 256 个输入码，怎样把参考电流压到百皮安量级，同时控制开关漏电引起的非线性？",
+      "en": "Can you limit reference current across all 256 codes while keeping switch leakage from degrading linearity?"
+    },
+    "test": {
+      "zh": "按论文第 III 节，在 GF 22 nm FD-SOI、TT、27 °C、Vref = 0.58 V 下做 RC 提取后仿真。记录最大全码参考电流和 DNL、INL 绝对峰值。三项均为报告上限，不能用蒙特卡洛标准差代替。",
+      "en": "Follow Section III. Use GF 22 nm FD-SOI, TT, 27 °C, Vref = 0.58 V and extracted RCs. Report maximum reference current and peak absolute DNL and INL across codes. Use bounds, not Monte Carlo standard deviations."
+    },
+    "metrics": [
+      {
+        "key": "iref_pA",
+        "name": {
+          "zh": "最大参考电流",
+          "en": "Max. reference current"
+        },
+        "unit": "pA",
+        "value": 118.2
+      },
+      {
+        "key": "dnl_abs_lsb",
+        "name": {
+          "zh": "峰值 |DNL|",
+          "en": "Peak |DNL|"
+        },
+        "unit": "LSB",
+        "value": 0.28,
+        "min": 0
+      },
+      {
+        "key": "inl_abs_lsb",
+        "name": {
+          "zh": "峰值 |INL|",
+          "en": "Peak |INL|"
+        },
+        "unit": "LSB",
+        "value": 0.33,
+        "min": 0
+      }
+    ],
+    "awards": "https://smacd-conference.org/history/hall-of-fame",
+    "report": "https://www.researchgate.net/publication/385733109_Two_Stage_Diode-String_Architecture_for_Ultra-Low_Power_Digital_to_Analog_Converters"
+  },
+  {
+    "id": "smacd-2026-emlc",
+    "kind": "power",
+    "series": "SMACD",
+    "year": 2026,
+    "title": {
+      "zh": "全集成 DC–DC 转换器",
+      "en": "Integrated DC–DC converter"
+    },
+    "event": "SMACD · IC Design Contest",
+    "division": {
+      "zh": "电路设计竞赛冠军",
+      "en": "IC Design Contest winner"
+    },
+    "designer": "Duarte Marques",
+    "school": "Instituto Superior Técnico",
+    "record": 68.5,
+    "unit": "%",
+    "headline": {
+      "zh": "论文峰值效率",
+      "en": "Reported peak efficiency"
+    },
+    "brief": {
+      "zh": "在 1.3 V 输入、150 mA 负载下，如何同时降低片上变压器损耗和开关损耗？",
+      "en": "At 1.3 V input and 150 mA load, how can you reduce losses in both the on-chip transformer and the switches?"
+    },
+    "test": {
+      "zh": "参考 EMLC 获奖设计。记录相同工作点的稳态平均输入、输出功率，注明输出电压与辅助供电。摘要未列全测试条件，效率仅供单点参考。",
+      "en": "Use the EMLC winning design as a reference. Measure average input and output power at steady state and document output voltage and auxiliary supplies. The abstract only supports a single-point reference."
+    },
+    "metrics": [
+      {
+        "key": "vin_V",
+        "name": {
+          "zh": "输入电压",
+          "en": "Input voltage"
+        },
+        "unit": "V",
+        "value": 1.3,
+        "min": 1.3,
+        "max": 1.3
+      },
+      {
+        "key": "load_mA",
+        "name": {
+          "zh": "负载电流",
+          "en": "Load current"
+        },
+        "unit": "mA",
+        "value": 150,
+        "min": 150,
+        "max": 150
+      },
+      {
+        "key": "efficiency_pct",
+        "name": {
+          "zh": "转换效率",
+          "en": "Efficiency"
+        },
+        "unit": "%",
+        "value": 68.5,
+        "max": 100
+      }
+    ],
+    "awards": "https://smacd-conference.org/history/hall-of-fame",
+    "report": "https://researchportal.ulisboa.pt/en/publications/a-methodology-driven-fully-integrated-emlc-dc-dc-converter-with-o/"
+  },
+  {
+    "id": "opamp-2024-3",
+    "kind": "rejection",
+    "series": "OP-AMP",
+    "year": 2024,
+    "title": {
+      "zh": "高共模抑制运放",
+      "en": "High-CMRR op-amp"
+    },
+    "event": {
+      "zh": "日本运放设计竞赛",
+      "en": "Japan Op-Amp Design Contest"
+    },
+    "division": {
+      "zh": "仿真组 · 第 3 组冠军",
+      "en": "Simulation · Division 3 winner"
+    },
+    "designer": "森下航",
+    "school": {
+      "zh": "东京都市大学",
+      "en": "Tokyo City University"
+    },
+    "record": 5673000000000,
+    "unit": {
+      "zh": "分",
+      "en": "pts"
+    },
+    "headline": {
+      "zh": "冠军报告得分",
+      "en": "Reported score"
+    },
+    "brief": {
+      "zh": "让共模增益的谷值与差模增益的高点靠近，能把抑制比推到多高？同时检查偏离峰值后的性能。",
+      "en": "How high can peak rejection reach if the common-mode gain minimum aligns with high differential gain? Check performance away from the peak too."
+    },
+    "test": {
+      "zh": "使用 2024 年修订版 0.18 µm 模型，PSRR 取 0.1 Hz 下两电源端较差值。CMRR 取 0.1 Hz 至 10 GHz 扫频峰值，仅代表该频点。按原题核查所有参赛条件。",
+      "en": "Use the 2024 modified 0.18 µm model. Take the worse PSRR at 0.1 Hz across the two rails. CMRR is the peak from 0.1 Hz to 10 GHz, not a broadband guarantee. Check all contest requirements."
+    },
+    "formula": "10 ^ ((PSRR + CMRR − A₀) / 20) / Vₛ",
+    "scoringNote": {
+      "zh": "PSRR、CMRR 和直流增益输入 dB，电源总电压输入 V。",
+      "en": "Use dB for PSRR, CMRR and DC gain and V for the supply span."
+    },
+    "metrics": [
+      {
+        "key": "psrr_dB",
+        "name": {
+          "zh": "电源抑制比",
+          "en": "PSRR"
+        },
+        "unit": "dB",
+        "value": 84.52,
+        "min": 40
+      },
+      {
+        "key": "cmrr_peak_dB",
+        "name": {
+          "zh": "峰值 CMRR",
+          "en": "Peak CMRR"
+        },
+        "unit": "dB",
+        "value": 262.5,
+        "min": 40
+      },
+      {
+        "key": "gain_dB",
+        "name": {
+          "zh": "直流增益",
+          "en": "DC gain"
+        },
+        "unit": "dB",
+        "value": 82.35,
+        "min": 40
+      },
+      {
+        "key": "supply_V",
+        "name": {
+          "zh": "电源总电压",
+          "en": "Supply span"
+        },
+        "unit": "V",
+        "value": 3,
+        "max": 3
+      }
+    ],
+    "awards": "https://www.opamp-contest.org/2024/ranking.html",
+    "report": "https://www.opamp-contest.org/2024/ALL-2024.pdf#page=60",
+    "rules": "https://www.opamp-contest.org/2024/sim.html"
+  }
+]

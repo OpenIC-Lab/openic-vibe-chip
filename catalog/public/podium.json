@@ -1,0 +1,196 @@
+{
+  "id": "sky130-2025-opamp",
+  "series": "SKY130",
+  "year": 2025,
+  "event": {
+    "zh": "IEEE CASS–CEDA · 斯里兰卡",
+    "en": "IEEE CASS–CEDA · Sri Lanka"
+  },
+  "tab": {
+    "zh": "同片对决 · 三强运放",
+    "en": "Op-amp podium"
+  },
+  "title": {
+    "zh": "一颗芯片，三套获奖运放",
+    "en": "Three winners on one die"
+  },
+  "brief": {
+    "zh": "选择一套运放，在相同负载下与 Agent 对照。两边都达标后，比一比谁的静态电流更低。",
+    "en": "Select an op-amp to compare with your agent under the same load. Once both meet the specs, compare quiescent current."
+  },
+  "load_pF": 25,
+  "conditions": {
+    "zh": "SKY130 · 电压跟随器，1.7–1.9 V，20–50 °C。外部偏置 5 µA，负载 25 pF。输入共模 VDD/2 ± 0.2 V，频率 1–10 kHz，幅度 < 0.4 Vpp。",
+    "en": "SKY130 · Voltage follower, 1.7–1.9 V, 20–50 °C. External bias 5 µA, load 25 pF. Input common mode VDD/2 ± 0.2 V, 1–10 kHz, < 0.4 Vpp."
+  },
+  "prompt": {
+    "zh": "复现 2025 IEEE CASS–CEDA 斯里兰卡赛的低功耗运放，并设计自己的方案。",
+    "en": "Reproduce the 2025 IEEE CASS–CEDA Sri Lanka op-amp and propose your own design."
+  },
+  "protocol": {
+    "zh": "先核实选通及版图版本。从主办方收录的独立 GDS 统一提取 RC，核对引脚顺序和使能极性，勿混用个人工程的不同寄生模型。固定提交、PDK、工具、测试台和寄生提取条件，在获授权的本地环境仿真。分别给出各工况、最差值和开环/闭环压摆率双向较小的绝对值。核查 DRC 与 LVS。",
+    "en": "Verify the selector and layout revision against the integrated channel. Re-extract RC consistently from the organizer’s individual GDS files. Check pin order and enable polarity. Do not mix authors’ parasitic models. Pin revisions, PDK, tools, bench and extraction settings. Simulate locally with permission. Report each corner, worst values and the smaller slew magnitude across both edges for each configuration. Check DRC and LVS."
+  },
+  "reportNote": {
+    "zh": "主办方收录的三套独立版图与选手工程中的对应文件一致。请按原题负载统一提取 RC 后复测。下方标识只核对文件版本，不能证明硅测结果或性能。",
+    "en": "Each design matches the organizer’s individual GDS file. Re-extract RC with the same PDK and settings and test at the specified load. File identity does not certify measured performance."
+  },
+  "tapeoutLabel": "Tiny Tapeout SKY25b #265",
+  "source": {
+    "rules": "https://github.com/SkillSurf/ttsky25_se_opamp/tree/d296672b3f5de908eb1764ab309abb7cdb67e221#project-requirements",
+    "results": "https://www.linkedin.com/posts/skillsurfedu_ieee-cass-ceda-activity-7390969990390325248-feWz",
+    "tapeout": "https://tinytapeout.com/chips/ttsky25b/tt_um_se_opamps",
+    "merged": "https://github.com/SkillSurf/ttsky25_se_opamps/tree/c61feef30b4eb69b1683682ef7ce5bfffd90981f/gds/designs",
+    "viewer": "https://gds-viewer.tinytapeout.com/?model=https%3A%2F%2Fshuttle-assets.tinytapeout.com%2Fttsky25b%2Ftt_um_se_opamps%2Ftt_um_se_opamps.oas&pdk=sky130A"
+  },
+  "finalists": [
+    {
+      "id": "gold",
+      "label": {
+        "zh": "冠军",
+        "en": "Gold"
+      },
+      "name": "Rajinthan Rameshkumar",
+      "pin": 1,
+      "repo": "https://github.com/rajinthanr/ttsky_opamp/tree/ed131e245a3a90c55f17c12b8432fd84c90d7f71",
+      "gds": "rajinthanr_opamp.gds",
+      "blob": "9dab819faea8dd647d2e0885619c12ceef5155a0"
+    },
+    {
+      "id": "silver",
+      "label": {
+        "zh": "亚军",
+        "en": "Silver"
+      },
+      "name": "Nilakna Warushavithana & Pravindu Goonetilleke",
+      "pin": 2,
+      "repo": "https://github.com/NilaknaW/sky130_op_amp/tree/f3194c1007f8cc3b932c8c7fbdd5f8f009e46381",
+      "gds": "pravindu_nilakna_sky130_op_amp.gds",
+      "blob": "52521a5590ac663511c7f8bdfdd7f3aeff424376"
+    },
+    {
+      "id": "bronze",
+      "label": {
+        "zh": "季军",
+        "en": "Bronze"
+      },
+      "name": "Lochana Katugaha",
+      "pin": 0,
+      "repo": "https://github.com/lochidev/ttsky25_two_stage_opamp/tree/2c2f6e7963dc616e313797e97703506e7999c596",
+      "gds": "tt_um_lochidev_two_stage_opamp.gds",
+      "blob": "73f63ca0e1d5e6f7914560a37b955efae81d8f9d"
+    }
+  ],
+  "fields": [
+    {
+      "key": "gain_dB",
+      "name": {
+        "zh": "直流增益",
+        "en": "DC gain"
+      },
+      "limit": 60,
+      "op": "≥",
+      "unit": "dB"
+    },
+    {
+      "key": "gbw_MHz",
+      "name": {
+        "zh": "增益带宽积",
+        "en": "GBW"
+      },
+      "limit": 1,
+      "op": "≥",
+      "unit": "MHz",
+      "positive": true
+    },
+    {
+      "key": "pm_deg",
+      "name": {
+        "zh": "相位裕度",
+        "en": "Phase margin"
+      },
+      "limit": 60,
+      "op": ">",
+      "unit": "°",
+      "min": -180,
+      "max": 180
+    },
+    {
+      "key": "iq_uA",
+      "name": {
+        "zh": "静态电流",
+        "en": "Quiescent current"
+      },
+      "limit": 100,
+      "op": "<",
+      "unit": "µA",
+      "positive": true
+    },
+    {
+      "key": "offset_mV",
+      "name": {
+        "zh": "失调绝对值",
+        "en": "|Offset|"
+      },
+      "limit": 3,
+      "op": "<",
+      "unit": "mV",
+      "min": 0
+    },
+    {
+      "key": "sr_ol",
+      "name": {
+        "zh": "开环压摆率",
+        "en": "Open-loop SR"
+      },
+      "limit": 1,
+      "op": ">",
+      "unit": "V/µs",
+      "positive": true
+    },
+    {
+      "key": "sr_cl",
+      "name": {
+        "zh": "闭环压摆率",
+        "en": "Closed-loop SR"
+      },
+      "limit": 1,
+      "op": ">",
+      "unit": "V/µs",
+      "positive": true
+    },
+    {
+      "key": "off_nA",
+      "name": {
+        "zh": "关断电流",
+        "en": "Off current"
+      },
+      "limit": 2,
+      "op": "<",
+      "unit": "nA",
+      "min": 0
+    },
+    {
+      "key": "width_um",
+      "name": {
+        "zh": "版图宽度",
+        "en": "Layout width"
+      },
+      "limit": 140,
+      "op": "≤",
+      "unit": "µm",
+      "positive": true
+    },
+    {
+      "key": "height_um",
+      "name": {
+        "zh": "版图高度",
+        "en": "Layout height"
+      },
+      "limit": 80,
+      "op": "≤",
+      "unit": "µm",
+      "positive": true
+    }
+  ]
+}

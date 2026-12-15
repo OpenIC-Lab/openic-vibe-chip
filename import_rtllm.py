@@ -1,10 +1,30 @@
-"""Build the practice library from the reviewed RTLLM git revision, without running upstream code."""
+"""Package public practice inputs from an offline checkout or a pinned GitHub ZIP.
+
+Download https://codeload.github.com/hkust-zhiyao/RTLLM/zip/<REV> directly
+or pass a local checkout containing REV. No upstream code is executed.
+"""
 import argparse
+from contextlib import contextmanager
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import subprocess
+from zipfile import ZipFile
 
 REV = "51ed553d0ffd32797a1a0a13e051656bf302c81f"
+METADATA = {
+    "repo": "https://github.com/hkust-zhiyao/RTLLM",
+    "rev": REV,
+    "source": "RTLLM",
+    "version": "2.1",
+    "attribution": "© 2024 Nora Lu",
+    "licenseId": "MIT",
+}
+FIXTURES = {
+    "design_description.txt", "testbench.v", "tdata.txt", "test_data.dat",
+    "reference.dat", "reference.txt", "rempty.txt", "tri_gen.txt", "wfull.txt",
+}
+GROUPS = ("Arithmetic", "Control", "Memory", "Miscellaneous")
+OUTPUT = Path(__file__).resolve().parent / "catalog/public/digital.json"
 # Keep the order stable. The Shanghai daily rotation starts at the first entry.
 TASKS = """multi_pipe_8bit|8 位流水线乘法器|8-bit pipelined multiplier
 fsm|Mealy 序列识别器|Mealy sequence detector
@@ -55,38 +75,60 @@ float_multi|单精度浮点乘法器|Single-precision multiplier"""
 WARNINGS = {"alu", "asyn_fifo", "calendar", "square_wave", "adder_32bit"}
 
 
-def build(repo, site):
-    def git(*args):
-        return subprocess.check_output(["git", "-C", repo, *args]).decode("utf-8")
+@contextmanager
+def upstream(repo):
+    if repo.is_file():
+        prefix = f"RTLLM-{REV}/"
+        with ZipFile(repo) as archive:
+            # Never extract an upstream archive or include reference RTL.
+            names = [name[len(prefix):] for name in archive.namelist()
+                     if name.startswith(prefix) and not name.endswith("/")]
+            if not names or len(names) != len(set(names)):
+                raise ValueError("expected the reviewed GitHub revision ZIP")
+            if archive.comment and archive.comment.strip() != REV.encode():
+                raise ValueError("ZIP commit ID does not match REV")
 
-    def read(path):
-        return git("show", f"{REV}:{path}")
+            def read(path):
+                entry = archive.getinfo(prefix + str(path))
+                if entry.file_size > 1024 * 1024:
+                    raise ValueError(f"large practice input {path}")
+                return archive.read(entry).decode("utf-8")
 
-    paths = [Path(p) for p in git("ls-tree", "-r", "--name-only", REV,
-                                  "Arithmetic", "Control", "Memory", "Miscellaneous").splitlines()]
+            yield names, read
+    else:
+        def git(*args):
+            return subprocess.check_output(["git", "-C", repo, *args]).decode("utf-8")
+
+        def read(path):
+            return git("show", f"{REV}:{path}")
+
+        yield git("ls-tree", "-r", "--name-only", REV, *GROUPS).splitlines(), read
+
+
+def build(names, read):
+    paths = sorted(PurePosixPath(p) for p in names if p.split("/")[0] in GROUPS)
     tasks = []
     for row in TASKS.splitlines():
         key, zh, en = row.split("|")
         folder, = [p.parent for p in paths if p.parent.name == key and p.name == "design_description.txt"]
-        files = {p.name: read(p) for p in paths if p.parent == folder
-                 and (p.name == "testbench.v" or p.suffix in {".txt", ".dat"})}
-        if not files.get("testbench.v") or len(folder.parts) != 3:
+        files = {p.name: read(p) for p in paths if p.parent == folder and p.name in FIXTURES}
+        if not files.get("testbench.v") or not files.get("design_description.txt") or len(folder.parts) != 3:
             raise ValueError(key)
-        tasks.append(dict(id=key, zh=zh, en=en, path=str(folder),
+        tasks.append(dict(id=key, zh=zh, en=en, path=folder.as_posix(),
                           module="fixed_point_subtractor" if key == "fixed_point_substractor" else key,
                           warning=key in WARNINGS, files=files))
     license_text = read("LICENSE")
-    if not license_text.startswith("MIT License") or len({item["id"] for item in tasks}) != 46:
+    if (not license_text.startswith("MIT License") or not tasks or
+            len({item["id"] for item in tasks}) != len(tasks)):
         raise ValueError("recheck upstream license and selection")
-    output = site / "src/components/vibe/rtllm.json"
-    output.write_text(json.dumps(dict(repo="https://github.com/hkust-zhiyao/RTLLM", rev=REV,
-                                      license=license_text, tasks=tasks),
-                                 ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return dict(METADATA, license=license_text, tasks=tasks)
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("repo", type=Path)
-    cli.add_argument("site", type=Path)
+    cli.add_argument("repo", type=Path, help="offline RTLLM checkout or revision ZIP")
     args = cli.parse_args()
-    build(args.repo, args.site)
+    with upstream(args.repo) as (names, read):
+        compiled = build(names, read)
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT.write_text(json.dumps(compiled, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
